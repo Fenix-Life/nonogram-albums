@@ -179,7 +179,11 @@ main {
   border-radius: var(--radius);
   background: var(--card);
   border: 2px solid var(--line);
-  font-size: 16px;
+  font-size: clamp(13px, 3.8vw, 16px);
+  min-width: 0; /* let three buttons share a 320px-wide phone */
+  padding: 0 6px;
+  white-space: nowrap;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
