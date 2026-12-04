@@ -1,0 +1,27 @@
+{
+  "name": "nonogram-albums",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:single": "vite build --mode single",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "npm run build && npm run build:single && playwright test",
+    "check:levels": "vitest run tests/levels.test.ts",
+    "zip": "node scripts/pack-yandex.mjs",
+    "sdk-proxy": "npx @yandex-games/sdk-dev-proxy -p dist --app-id=YOUR_APP_ID"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "fflate": "^0.8.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
+}

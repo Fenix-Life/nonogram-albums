@@ -1,0 +1,256 @@
+:root {
+  --bg: #f6f0e4;
+  --card: #fffdf8;
+  --ink: #2f343b;
+  --muted: #8a8276;
+  --accent: #e07a3f;
+  --accent-ink: #fff;
+  --line: #e2d8c6;
+  --radius: 14px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-tap-highlight-color: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden; /* the game never scrolls the page */
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#app {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.splash {
+  margin: auto;
+  font-size: 32px;
+  color: var(--muted);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  touch-action: manipulation;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  flex: none;
+}
+.bar h1 {
+  flex: 1;
+  margin: 0;
+  font-size: clamp(18px, 4.5vw, 24px);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--card);
+  font-size: 22px;
+  line-height: 1;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+  flex: none;
+}
+.icon-btn.spacer {
+  visibility: hidden;
+}
+.mistakes {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+main {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 12px 12px;
+}
+
+.albums {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  align-content: start;
+}
+.album-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 18px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.06);
+  font-size: 20px;
+  text-align: left;
+}
+.album-progress {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.levels {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  align-content: start;
+}
+.level-tile {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.06);
+}
+.level-tile.locked {
+  opacity: 0.5;
+  cursor: default;
+}
+.tile-q {
+  font-size: 34px;
+  color: var(--muted);
+}
+.tile-label {
+  font-size: 15px;
+}
+.preview {
+  width: 56%;
+  image-rendering: pixelated;
+}
+
+.game {
+  position: relative;
+  overflow: hidden;
+  padding: 4px;
+}
+.board-host {
+  position: absolute;
+  inset: 4px;
+}
+.board {
+  display: block;
+  touch-action: none;
+}
+
+.tools {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px 12px;
+  justify-content: center;
+}
+.tools.hidden {
+  visibility: hidden;
+}
+.tool {
+  flex: 1;
+  max-width: 180px;
+  min-height: 52px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 2px solid var(--line);
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.tool.active {
+  border-color: var(--accent);
+  background: #fff3e8;
+}
+.tool:disabled {
+  opacity: 0.5;
+}
+.swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: #34404d;
+}
+
+.solved-panel {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  width: min(92%, 420px);
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);
+  padding: 16px;
+  text-align: center;
+  animation: pop 0.25s ease-out;
+}
+.solved-title {
+  font-size: 22px;
+  font-weight: 700;
+}
+.solved-name {
+  color: var(--muted);
+  margin: 4px 0 12px;
+}
+.solved-actions {
+  display: flex;
+  gap: 8px;
+}
+.btn {
+  flex: 1;
+  min-height: 48px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.btn.secondary {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.fake-ad {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: rgb(20 20 20 / 0.85);
+  color: #fff;
+  font-size: 22px;
+}
+
+@keyframes pop {
+  from {
+    transform: translate(-50%, 20px);
+    opacity: 0;
+  }
+}
