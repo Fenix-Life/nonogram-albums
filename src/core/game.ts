@@ -20,6 +20,8 @@ export class Game {
   readonly marks: Mark[][];
   mistakes = 0;
   hintsUsed = 0;
+  /** cross out the rest of a line once its clue is satisfied */
+  autoCrossEnabled = true;
 
   constructor(
     readonly puzzle: Puzzle,
@@ -69,9 +71,11 @@ export class Game {
     if (target === Mark.Filled && this.forgiving && !this.puzzle.solution[r][c]) {
       this.marks[r][c] = Mark.Crossed;
       this.mistakes++;
+      this.autoCross(r, c);
       return { changed: true, mistake: true, solved: false };
     }
     this.marks[r][c] = target;
+    this.autoCross(r, c);
     return { changed: true, mistake: false, solved: this.solved };
   }
 
@@ -85,15 +89,27 @@ export class Game {
         if (want && m !== Mark.Filled) {
           this.marks[r][c] = Mark.Filled;
           this.hintsUsed++;
+          this.autoCross(r, c);
           return { r, c };
         }
         if (!want && m === Mark.Filled) {
           this.marks[r][c] = Mark.Crossed;
           this.hintsUsed++;
+          this.autoCross(r, c);
           return { r, c };
         }
       }
     return null;
+  }
+
+  /**
+   * When the row or column through (r, c) matches its clue (the clue turns grey),
+   * cross out its remaining empty cells. The player's own crosses and fills stay as they are.
+   */
+  autoCross(r: number, c: number): void {
+    if (!this.autoCrossEnabled) return;
+    if (this.rowDone(r)) for (let x = 0; x < this.puzzle.width; x++) if (this.marks[r][x] === Mark.Empty) this.marks[r][x] = Mark.Crossed;
+    if (this.colDone(c)) for (let y = 0; y < this.puzzle.height; y++) if (this.marks[y][c] === Mark.Empty) this.marks[y][c] = Mark.Crossed;
   }
 
   reset(): void {

@@ -39,7 +39,7 @@ describe('Game', () => {
     expect(g.targetFor(0, 0, 'fill')).toBe(Mark.Filled);
     g.set(0, 0, Mark.Filled);
     expect(g.targetFor(0, 0, 'fill')).toBe(Mark.Empty);
-    expect(g.targetFor(0, 1, 'cross')).toBe(Mark.Crossed);
+    expect(new Game(puzzle).targetFor(0, 1, 'cross')).toBe(Mark.Crossed);
   });
 
   it('hint fixes one cell at a time until solved', () => {
@@ -57,6 +57,30 @@ describe('Game', () => {
     g.set(0, 1, Mark.Crossed);
     const restored = new Game(puzzle, true, g.serialize());
     expect(restored.marks).toEqual(g.marks);
+  });
+
+  it('auto-crosses the rest of a finished row and column', () => {
+    const p = parsePicture('a', ['#..', '...', '...'], { '#': '#000' });
+    const g = new Game(p);
+    g.set(0, 0, Mark.Filled);
+    expect(g.marks[0]).toEqual([Mark.Filled, Mark.Crossed, Mark.Crossed]);
+    expect(g.marks.map((row) => row[0])).toEqual([Mark.Filled, Mark.Crossed, Mark.Crossed]);
+    expect(g.marks[1][1]).toBe(Mark.Empty);
+  });
+
+  it('does not auto-cross an unfinished line', () => {
+    const p = parsePicture('b', ['##.', '...', '...'], { '#': '#000' });
+    const g = new Game(p);
+    g.set(0, 0, Mark.Filled);
+    expect(g.marks[0][2]).toBe(Mark.Empty);
+  });
+
+  it('auto-cross can be turned off', () => {
+    const p = parsePicture('c', ['#..', '...', '...'], { '#': '#000' });
+    const g = new Game(p);
+    g.autoCrossEnabled = false;
+    g.set(0, 0, Mark.Filled);
+    expect(g.marks[0][1]).toBe(Mark.Empty);
   });
 
   it('reports finished lines', () => {
